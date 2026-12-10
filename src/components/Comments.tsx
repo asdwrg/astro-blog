@@ -1,6 +1,15 @@
-import Giscus, { type Theme } from "@giscus/react";
-import { GISCUS } from "@/constants";
-import { useEffect, useState } from "react";
+const GISCUS: GiscusProps = {
+  repo: "asdwrg/astro-blog",
+  repoId: "R_kgDOPNrI_A",
+  category: "Announcements",
+  categoryId: "DIC_kwDOPNrI_A4CQp9b",
+  mapping: "pathname",
+  reactionsEnabled: "1",
+  emitMetadata: "0",
+  inputPosition: "bottom",
+  lang: "zh-CN",
+  loading: "lazy",
+};
 
 interface CommentsProps {
   lightTheme?: Theme;
@@ -11,41 +20,24 @@ export default function Comments({
   lightTheme = "light",
   darkTheme = "dark",
 }: CommentsProps) {
-  const [theme, setTheme] = useState(() => {
-    const currentTheme = localStorage.getItem("theme");
-    const browserTheme = window.matchMedia("(prefers-color-scheme: dark)")
-      .matches
-      ? "dark"
-      : "light";
-
-    return currentTheme || browserTheme;
-  });
+  const [theme, setTheme] = useState(
+    () => document.documentElement.dataset.theme
+  );
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-    const handleChange = ({ matches }: MediaQueryListEvent) => {
-      setTheme(matches ? "dark" : "light");
-    };
+    const root = document.documentElement;
+    const observer = new MutationObserver(() => {
+      setTheme(root.dataset.theme);
+    });
 
-    mediaQuery.addEventListener("change", handleChange);
+    observer.observe(root, { attributeFilter: ["data-theme"] });
 
-    return () => mediaQuery.removeEventListener("change", handleChange);
-  }, []);
-
-  useEffect(() => {
-    const themeButton = document.querySelector("#theme-btn");
-    const handleClick = () => {
-      setTheme(prevTheme => (prevTheme === "dark" ? "light" : "dark"));
-    };
-
-    themeButton?.addEventListener("click", handleClick);
-
-    return () => themeButton?.removeEventListener("click", handleClick);
+    return () => observer.disconnect();
   }, []);
 
   return (
     <div className="mt-8">
-      <Giscus theme={theme === "light" ? lightTheme : darkTheme} {...GISCUS} />
+      <Giscus theme={theme === "dark" ? darkTheme : lightTheme} {...GISCUS} />
     </div>
   );
 }

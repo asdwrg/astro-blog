@@ -11,6 +11,7 @@ export default defineAstroPaperConfig({
     lang: "en",
     timezone: "Asia/Bangkok",
     dir: "ltr",
+    googleVerification: "tn4JzQ5i4PmxgXcaOtKGt4ko1tFJWPphVFu1Nv6AqLg",
   },
   posts: {
     perPage: 4,
@@ -29,10 +30,10 @@ export default defineAstroPaperConfig({
     toc: true,
   },
   socials: [
-    { name: "github",   url: "https://github.com/satnaing/astro-paper" },
-    { name: "x",        url: "https://x.com/username" },
-    { name: "linkedin", url: "https://www.linkedin.com/in/username/" },
-    { name: "mail",     url: "mailto:yourmail@gmail.com" },
+    { name: "github",   url: "https://github.com/asdwrg" },
+    { name: "x",        url: "https://x.com/wasdef" },
+    { name: "mail",     url: "mailto:admin@ymdr.top" },
+    {name: "Telegram",  url: "https://t.me/ymdr_C"},
   ],
   shareLinks: [
     { name: "whatsapp", url: "https://wa.me/?text=" },
