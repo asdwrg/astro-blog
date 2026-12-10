@@ -1,35 +1,62 @@
-import { defineConfig, envField, fontProviders } from "astro/config";
+import {
+  defineConfig,
+  envField,
+  fontProviders,
+  svgoOptimizer,
+} from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
+import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
-import remarkToc from "remark-toc";
-import remarkCollapse from "remark-collapse";
+import { rehypeHeadingIds, unified } from "@astrojs/markdown-remark";
+import rehypeCallouts from "rehype-callouts";
 import {
   transformerNotationDiff,
   transformerNotationHighlight,
   transformerNotationWordHighlight,
 } from "@shikijs/transformers";
 import { transformerFileName } from "./src/utils/transformers/fileName";
-import { SITE } from "./src/config";
-import remarkMath from "remark-math";
-import rehypeKatex from "rehype-katex";
-import react from "@astrojs/react";
-import partytown from '@astrojs/partytown';
+import { rehypeTableWrapper } from "./src/utils/rehypeTableWrapper";
+import {
+  inlineTocDeprecation,
+  rehypeInlineToc,
+} from "./src/utils/rehypeInlineToc";
+import config from "./astro-paper.config";
+import remarkMath from "remark-math"; 
+import rehypeKatex from "rehype-katex"; 
 
-// https://astro.build/config
+
 export default defineConfig({
-  site: 'https://blog.ymdr.top',
-  integrations: [sitemap({
-    filter: page => SITE.showArchives || !page.endsWith("/archives"),
-  }), react(), partytown({ config: { debug: false, forward: ['dataLayer.push', 'gtag'] } })],
+  site: config.site.url,
+  integrations: [
+    mdx(),
+    sitemap({
+      filter: page =>
+        config.features?.showArchives !== false || !/\/archives\/?$/.test(page),
+    }),
+    inlineTocDeprecation(),
+  ],
+  i18n: {
+    locales: ["zh-CN"],
+    defaultLocale: "zh-CN",
+    routing: {
+      prefixDefaultLocale: false,
+    },
+  },
   markdown: {
-    remarkPlugins: [
-      remarkMath,
-      remarkToc, 
-      [remarkCollapse, { test: "目录" }]
-    ],
-    rehypePlugins: [rehypeKatex],
+    // Deprecated: the theme no longer uses remark-toc or remark-collapse. They
+    // stay in package.json so a customised config importing them still builds,
+    // and are removed in v8.
+    processor: unified({
+      remarkPlugins: [remarkMath],
+      rehypePlugins: [
+        rehypeHeadingIds,
+        rehypeInlineToc,
+        rehypeCallouts,
+        rehypeTableWrapper,
+        rehypeKatex,
+      ],
+    }),
     shikiConfig: {
-      // For more themes, visit https://shiki.style/themes
       themes: { light: "min-light", dark: "night-owl" },
       defaultColor: false,
       wrap: false,
@@ -42,19 +69,19 @@ export default defineConfig({
     },
   },
   vite: {
-    // eslint-disable-next-line
-    // @ts-ignore
-    // This will be fixed in Astro 6 with Vite 7 support
-    // See: https://github.com/withastro/astro/issues/14030
     plugins: [tailwindcss()],
-    optimizeDeps: {
-      exclude: ["@resvg/resvg-js"],
+  },
+  fonts: [
+    {
+      name: "Google Sans Code",
+      cssVariable: "--font-google-sans-code",
+      provider: fontProviders.google(),
+      fallbacks: ["Microsoft YaHei","monospace"],
+      weights: [300, 400, 500, 600, 700],
+      styles: ["normal", "italic"],
+      formats: ["woff", "ttf"],
     },
-  },
-  image: {
-    responsiveStyles: true,
-    layout: "constrained",
-  },
+  ],
   env: {
     schema: {
       PUBLIC_GOOGLE_SITE_VERIFICATION: envField.string({
@@ -66,15 +93,6 @@ export default defineConfig({
   },
   experimental: {
     preserveScriptOrder: true,
-    fonts: [
-      {
-        name: "Google Sans Code",
-        cssVariable: "--font-google-sans-code",
-        provider: fontProviders.google(),
-        fallbacks: ["Microsoft YaHei", "monospace"],
-        weights: [300, 400, 500, 600, 700],
-        styles: ["normal", "italic"],
-      },
-    ],
+    svgOptimizer: svgoOptimizer(),
   },
 });
