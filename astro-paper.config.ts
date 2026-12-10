@@ -24,7 +24,7 @@ export default defineAstroPaperConfig({
     showBackButton: true,
     editPost: {
       enabled: false,
-      url: "https://github.com/asdwrg/astro-blog/edit/main/",
+//      url: "https://github.com/asdwrg/astro-blog/edit/main/",
     },
     search: "pagefind",
     toc: true,
