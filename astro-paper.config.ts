@@ -2,20 +2,20 @@ import { defineAstroPaperConfig } from "./src/types/config";
 
 export default defineAstroPaperConfig({
   site: {
-    url: "https://astro-paper.pages.dev/",
-    title: "AstroPaper",
-    description: "A minimal, responsive and SEO-friendly Astro blog theme.",
-    author: "Sat Naing",
-    profile: "https://satna.ing",
-    ogImage: "default-og.jpg",
-    lang: "en",
-    timezone: "Asia/Bangkok",
+    url: "https://blog.ymdr.top/",
+    title: "YMDR",
+    description: "一个喜欢二次元，普普通通的牛马的博客。",
+    author: "Ymdr",
+    profile: "https://ymdr.top",
+    ogImage: "NoWork.jpg",
+    lang: "zh-CN",
+    timezone: "Asia/Shanghai",
     dir: "ltr",
     googleVerification: "tn4JzQ5i4PmxgXcaOtKGt4ko1tFJWPphVFu1Nv6AqLg",
   },
   posts: {
-    perPage: 4,
-    perIndex: 4,
+    perPage: 5,
+    perIndex: 3,
   },
   features: {
     lightAndDarkMode: true,
@@ -23,8 +23,8 @@ export default defineAstroPaperConfig({
     showArchives: true,
     showBackButton: true,
     editPost: {
-      enabled: true,
-      url: "https://github.com/satnaing/astro-paper/edit/main/",
+      enabled: false,
+      url: "https://github.com/asdwrg/astro-blog/edit/main/",
     },
     search: "pagefind",
     toc: true,

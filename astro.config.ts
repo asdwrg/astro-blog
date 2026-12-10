@@ -35,7 +35,7 @@ export default defineConfig({
       config.features?.showArchives !== false || !/\/archives\/?$/.test(page),
   }), inlineTocDeprecation(), react()],
   i18n: {
-    locales: ["zh-CN"],
+    locales: ["zh-CN", "en"],
     defaultLocale: "zh-CN",
     routing: {
       prefixDefaultLocale: false,
