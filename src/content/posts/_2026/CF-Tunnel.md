@@ -12,21 +12,6 @@ description:
   着重介绍如何在客户端部署和管理 Cloudflare 隧道
 ---
 
-<!-- omit from toc -->
-## 目录
-
-- [一、CF Tunnel 是什么？](#一cf-tunnel-是什么)
-- [二、使用 Cloudflare 官方提供的面板进行安装及管理](#二使用-cloudflare-官方提供的面板进行安装及管理)
-- [三、使用 cloudflared 组件进行部署及管理](#三使用-cloudflared-组件进行部署及管理)
-  - [3.1安装 cloudflared](#31安装-cloudflared)
-  - [3.2 Cloudflare 登录](#32-cloudflare-登录)
-  - [3.3 创建 Tunnel](#33-创建-tunnel)
-  - [3.4 配置 DNS 记录](#34-配置-dns-记录)
-  - [3.5 编写配置文件](#35-编写配置文件)
-  - [3.6 配置开机自启动](#36-配置开机自启动)
-  - [3.7 配置自动更新](#37-配置自动更新)
-  - [3.8 测试](#38-测试)
-
 ## 一、CF Tunnel 是什么？
 
 Cloudflare Tunnel 是 Cloudflare 官方提供的一种免费服务，主要功能是：
