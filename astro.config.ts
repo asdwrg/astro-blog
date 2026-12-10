@@ -21,20 +21,19 @@ import {
   rehypeInlineToc,
 } from "./src/utils/rehypeInlineToc";
 import config from "./astro-paper.config";
-import remarkMath from "remark-math"; 
-import rehypeKatex from "rehype-katex"; 
+import remarkMath from "remark-math";
+import rehypeKatex from "rehype-katex";
+
+
+import react from "@astrojs/react";
 
 
 export default defineConfig({
   site: config.site.url,
-  integrations: [
-    mdx(),
-    sitemap({
-      filter: page =>
-        config.features?.showArchives !== false || !/\/archives\/?$/.test(page),
-    }),
-    inlineTocDeprecation(),
-  ],
+  integrations: [mdx(), sitemap({
+    filter: page =>
+      config.features?.showArchives !== false || !/\/archives\/?$/.test(page),
+  }), inlineTocDeprecation(), react()],
   i18n: {
     locales: ["zh-CN"],
     defaultLocale: "zh-CN",
@@ -92,7 +91,6 @@ export default defineConfig({
     },
   },
   experimental: {
-    preserveScriptOrder: true,
     svgOptimizer: svgoOptimizer(),
   },
 });
