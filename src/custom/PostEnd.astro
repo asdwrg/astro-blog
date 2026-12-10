@@ -4,11 +4,11 @@
 // here; use `post` to skip some posts. This file is yours: AstroPaper
 // never changes it after release.
 import type { CollectionEntry } from "astro:content";
+import Comments from "@/components/Comments"; 
 
 type Props = {
   post: CollectionEntry<"posts">;
 };
 ---
-import Comments from "@/components/Comments"; 
 
 <Comments client:only="react" />
