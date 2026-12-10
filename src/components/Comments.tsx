@@ -1,3 +1,6 @@
+import Giscus, { type GiscusProps, type Theme } from "@giscus/react";
+import { useEffect, useState } from "react";
+
 const GISCUS: GiscusProps = {
   repo: "asdwrg/astro-blog",
   repoId: "R_kgDOPNrI_A",
