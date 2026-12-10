@@ -1,0 +1,10 @@
+# pnpm < 10.5 refuses a workspace file without `packages`
+packages: ["."]
+allowBuilds:
+  esbuild: true
+  sharp: true
+minimumReleaseAgeExclude:
+  - "@astrojs/internal-helpers@0.14.0"
+  - "@astrojs/react-renderer@0.1.5"
+  - "@astrojs/react@7.1.10"
+  - "@astrojs/runtime@0.1.4"

@@ -15,7 +15,7 @@
       "description: $8",
       "---",
     ],
-    "description": "Adds the frontmatter block for the AstroPaper Blog post"
+    "description": "为博客文章添加前置信息块",
   },
   "Blog Template": {
     "scope": "markdown",
@@ -25,10 +25,8 @@
       "",
       "${2: Introductory Sentence}",
       "",
-      "## Table of contents",
-      "",
       "## ${3: heading 1}",
     ],
-    "description": "Adds the template for the AstroPaper Blog post. You will need to trigger the snippet modal on the 'frontmatter' line to insert the other snipper."
-  }
+    "description": "添加博客文章的模板。您需要在“frontmatter”这一行触发代码片段弹出窗口，以插入其他代码片段。",
+  },
 }
