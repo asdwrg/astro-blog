@@ -75,19 +75,11 @@ export default defineConfig({
       name: "Google Sans Code",
       cssVariable: "--font-google-sans-code",
       provider: fontProviders.google(),
-      fallbacks: ["var(--font-noto-sans-sc)","monospace"],
+      fallbacks: ["Microsoft YaHei","monospace"],
       weights: [300, 400, 500, 600, 700],
       styles: ["normal", "italic"],
       formats: ["woff", "ttf"],
     },
-    {
-    name: "Noto Sans SC",
-    cssVariable: "--font-noto-sans-sc",
-    provider: fontProviders.google(),
-    weights: [300, 400, 500, 600, 700],
-    styles: ["normal"], 
-    formats: ["woff2"], 
-  },
   ],
   env: {
     schema: {
